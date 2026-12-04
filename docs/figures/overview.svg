@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Overview: aircraft and weather enter the FastAPI backend, which turns them into alerts, clearances and speech audio, and the React frontend shows each of those in its own panel. The ADS-B, METAR and text-to-speech APIs are outside the repo.">
+  <title>ARES overview</title>
+  <desc>Three columns. Left: external ADS-B, METAR and text-to-speech APIs. Middle: the backend chain of traffic sources, risk detector, agent controller and voice queue. Right: the frontend panels that show the sector update, the agent actions and the audio.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#52514e"/>
+    </marker>
+  </defs>
+
+  <!-- background card: solid, so the figure also reads on a dark page -->
+  <rect x="0.5" y="0.5" width="919" height="519" rx="10" fill="#fcfcfb" stroke="#e1e0d9"/>
+
+  <!-- group panels -->
+  <rect x="328" y="44" width="264" height="424" rx="10" fill="#f9f9f7" stroke="#e1e0d9"/>
+  <text x="344" y="66" font-size="12" fill="#898781">backend/ - FastAPI, port 8000</text>
+  <rect x="700" y="144" width="200" height="324" rx="10" fill="#f9f9f7" stroke="#e1e0d9"/>
+  <text x="716" y="166" font-size="12" fill="#898781">frontend/ - React, port 5173</text>
+
+  <!-- left column: external services -->
+  <rect x="36" y="84" width="168" height="64" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="120" y="112" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">ADS-B API</text>
+  <text x="120" y="131" text-anchor="middle" font-size="12" fill="#52514e">airplanes.live</text>
+
+  <rect x="36" y="184" width="168" height="64" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="120" y="212" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">METAR API</text>
+  <text x="120" y="231" text-anchor="middle" font-size="12" fill="#52514e">avwx.rest</text>
+
+  <rect x="36" y="384" width="168" height="64" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="120" y="412" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Text-to-speech API</text>
+  <text x="120" y="431" text-anchor="middle" font-size="12" fill="#52514e">api.fish.audio</text>
+
+  <!-- middle column: backend chain -->
+  <rect x="348" y="84" width="224" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="460" y="112" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Traffic sources</text>
+  <text x="460" y="131" text-anchor="middle" font-size="12" fill="#52514e">scenario, ADS-B or demo data</text>
+
+  <rect x="348" y="184" width="224" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="460" y="212" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Risk detector</text>
+  <text x="460" y="231" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">risk_detector_enhanced.py</text>
+
+  <rect x="348" y="284" width="224" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="460" y="312" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Agent controller</text>
+  <text x="460" y="331" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">autonomous_controller_v2.py</text>
+
+  <rect x="348" y="384" width="224" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="460" y="412" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Voice queue</text>
+  <text x="460" y="431" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">voice_controller_pro.py</text>
+
+  <!-- right column: frontend panels -->
+  <rect x="716" y="184" width="168" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="800" y="212" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Map and alerts</text>
+  <text x="800" y="231" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">MapView.tsx</text>
+
+  <rect x="716" y="284" width="168" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="800" y="312" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Flight strip bay</text>
+  <text x="800" y="331" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">FlightStripBay.tsx</text>
+
+  <rect x="716" y="384" width="168" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="800" y="412" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Comms console</text>
+  <text x="800" y="431" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">CommsConsole.tsx</text>
+
+  <!-- arrows: external services to and from the backend -->
+  <line x1="204" y1="116" x2="348" y2="116" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="266" y="106" text-anchor="middle" font-size="12" fill="#52514e">aircraft</text>
+
+  <line x1="204" y1="216" x2="348" y2="216" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="266" y="206" text-anchor="middle" font-size="12" fill="#52514e">weather</text>
+
+  <line x1="348" y1="405" x2="204" y2="405" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="266" y="395" text-anchor="middle" font-size="12" fill="#52514e">text</text>
+  <line x1="204" y1="427" x2="348" y2="427" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="266" y="444" text-anchor="middle" font-size="12" fill="#52514e">MP3</text>
+
+  <!-- arrows: down the backend chain -->
+  <line x1="460" y1="148" x2="460" y2="184" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="470" y="170" font-size="12" fill="#52514e">aircraft</text>
+
+  <line x1="460" y1="248" x2="460" y2="284" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="470" y="270" font-size="12" fill="#52514e">aircraft, workload</text>
+
+  <line x1="460" y1="348" x2="460" y2="384" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="470" y="370" font-size="12" fill="#52514e">clearances</text>
+
+  <!-- arrows: backend to the frontend panels -->
+  <line x1="572" y1="216" x2="716" y2="216" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="646" y="206" text-anchor="middle" font-size="12" fill="#52514e">sector_update</text>
+  <text x="646" y="233" text-anchor="middle" font-size="12" fill="#52514e">push, every 2 s</text>
+
+  <line x1="572" y1="316" x2="716" y2="316" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="646" y="306" text-anchor="middle" font-size="12" fill="#52514e">actions</text>
+  <text x="646" y="333" text-anchor="middle" font-size="12" fill="#52514e">polled, 2 s</text>
+
+  <line x1="572" y1="416" x2="716" y2="416" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="646" y="406" text-anchor="middle" font-size="12" fill="#52514e">MP3</text>
+  <text x="646" y="433" text-anchor="middle" font-size="12" fill="#52514e">polled, 2 s</text>
+
+  <!-- legend: the two box kinds repeat -->
+  <rect x="36" y="484" width="14" height="14" rx="3" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="58" y="496" font-size="12" fill="#52514e">code in this repo</text>
+  <rect x="180" y="484" width="14" height="14" rx="3" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="202" y="496" font-size="12" fill="#52514e">external service</text>
+</svg>

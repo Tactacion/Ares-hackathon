@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 436" width="920" height="436" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Worked example: AAL123 and UAL456 from the separation_violation scenario are 2.04 nm and 200 ft apart. The four score components come to 28.8, 30.0, 20.0 and 3.0, which add up to 81.8, tier HIGH.">
+  <title>Risk score for one aircraft pair</title>
+  <desc>Two aircraft go into the pair check. Its outputs feed four score components, each a value times a weight. The sum, 81.8, lands in the HIGH band of the 0 to 100 tier scale drawn along the bottom.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#52514e"/>
+    </marker>
+  </defs>
+
+  <!-- background card: solid, so the figure also reads on a dark page -->
+  <rect x="0.5" y="0.5" width="919" height="435" rx="10" fill="#fcfcfb" stroke="#e1e0d9"/>
+
+  <!-- inputs: the two aircraft, as the scenario creates them -->
+  <rect x="36" y="44" width="184" height="64" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="128" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">AAL123</text>
+  <text x="128" y="91" text-anchor="middle" font-size="12" fill="#52514e">35,000 ft, 450 kt</text>
+
+  <rect x="36" y="252" width="184" height="64" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="128" y="280" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">UAL456</text>
+  <text x="128" y="299" text-anchor="middle" font-size="12" fill="#52514e">35,200 ft, 450 kt</text>
+
+  <!-- pair check -->
+  <rect x="36" y="148" width="184" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="128" y="176" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Pair check</text>
+  <text x="128" y="195" text-anchor="middle" font-size="12" fill="#52514e">2.04 nm and 200 ft apart</text>
+
+  <!-- the four score components: value x weight = points -->
+  <rect x="372" y="44" width="224" height="56" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="484" y="68" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">NTSB frequency</text>
+  <text x="484" y="86" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">0.72 x 40 = 28.8</text>
+
+  <rect x="372" y="116" width="224" height="56" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="484" y="140" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Severity</text>
+  <text x="484" y="158" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">1.00 x 30 = 30.0</text>
+
+  <rect x="372" y="188" width="224" height="56" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="484" y="212" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Time urgency</text>
+  <text x="484" y="230" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">1.00 x 20 = 20.0</text>
+
+  <rect x="372" y="260" width="224" height="56" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="484" y="284" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Environment</text>
+  <text x="484" y="302" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">0.30 x 10 = 3.0</text>
+
+  <!-- result -->
+  <rect x="716" y="148" width="168" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="800" y="176" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Score 81.8</text>
+  <text x="800" y="195" text-anchor="middle" font-size="12" fill="#52514e">tier HIGH</text>
+
+  <!-- arrows: aircraft into the pair check -->
+  <line x1="128" y1="108" x2="128" y2="148" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="138" y="132" font-size="12" fill="#52514e">aircraft</text>
+  <line x1="128" y1="252" x2="128" y2="212" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="138" y="236" font-size="12" fill="#52514e">aircraft</text>
+
+  <!-- fan-out: what each component reads -->
+  <line x1="220" y1="180" x2="252" y2="180" stroke="#52514e" stroke-width="1.5"/>
+  <line x1="252" y1="72" x2="252" y2="288" stroke="#52514e" stroke-width="1.5"/>
+  <line x1="252" y1="72" x2="372" y2="72" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="312" y="62" text-anchor="middle" font-size="12" fill="#52514e">risk type</text>
+  <line x1="252" y1="144" x2="372" y2="144" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="312" y="134" text-anchor="middle" font-size="12" fill="#52514e">2.04 nm, 200 ft</text>
+  <line x1="252" y1="216" x2="372" y2="216" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="312" y="206" text-anchor="middle" font-size="12" fill="#52514e">16.3 s to impact</text>
+  <line x1="252" y1="288" x2="372" y2="288" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="312" y="278" text-anchor="middle" font-size="12" fill="#52514e">6 aircraft</text>
+
+  <!-- fan-in: the points add up -->
+  <line x1="596" y1="72" x2="656" y2="72" stroke="#52514e" stroke-width="1.5"/>
+  <text x="626" y="62" text-anchor="middle" font-size="12" fill="#52514e">28.8</text>
+  <line x1="596" y1="144" x2="656" y2="144" stroke="#52514e" stroke-width="1.5"/>
+  <text x="626" y="134" text-anchor="middle" font-size="12" fill="#52514e">30.0</text>
+  <line x1="596" y1="216" x2="656" y2="216" stroke="#52514e" stroke-width="1.5"/>
+  <text x="626" y="206" text-anchor="middle" font-size="12" fill="#52514e">20.0</text>
+  <line x1="596" y1="288" x2="656" y2="288" stroke="#52514e" stroke-width="1.5"/>
+  <text x="626" y="278" text-anchor="middle" font-size="12" fill="#52514e">3.0</text>
+  <line x1="656" y1="72" x2="656" y2="288" stroke="#52514e" stroke-width="1.5"/>
+  <line x1="656" y1="180" x2="716" y2="180" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="686" y="170" text-anchor="middle" font-size="12" fill="#52514e">sum</text>
+
+  <!-- tier scale, 0 to 100, drawn to scale -->
+  <text x="36" y="354" font-size="12" fill="#898781">tier thresholds, score 0 to 100</text>
+  <rect x="36" y="364" width="424" height="28" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="248" y="382" text-anchor="middle" font-size="12" fill="#52514e">LOW</text>
+  <rect x="460" y="364" width="170" height="28" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="545" y="382" text-anchor="middle" font-size="12" fill="#52514e">MEDIUM</text>
+  <rect x="799" y="364" width="85" height="28" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="841" y="382" text-anchor="middle" font-size="12" fill="#52514e">CRITICAL</text>
+  <rect x="630" y="364" width="169" height="28" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="714" y="382" text-anchor="middle" font-size="12" font-weight="600" fill="#0b0b0b">HIGH</text>
+
+  <text x="36" y="412" font-size="12" fill="#52514e">0</text>
+  <text x="460" y="412" text-anchor="middle" font-size="12" fill="#52514e">50</text>
+  <text x="630" y="412" text-anchor="middle" font-size="12" fill="#52514e">70</text>
+  <text x="799" y="412" text-anchor="middle" font-size="12" fill="#52514e">90</text>
+  <text x="884" y="412" text-anchor="end" font-size="12" fill="#52514e">100</text>
+
+  <!-- where 81.8 lands on the scale -->
+  <line x1="730" y1="212" x2="730" y2="364" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="740" y="292" font-size="12" fill="#52514e">81.8 on the scale</text>
+</svg>
