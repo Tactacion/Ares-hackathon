@@ -241,3 +241,29 @@ Watch ARES in action detecting and resolving conflicts in real-time!
 **Built with ❤️ for safer skies**
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+## Running the tests
+
+```bash
+cd backend
+pip install pytest pydantic pydantic-settings
+python -m pytest tests
+```
+
+> **Hackathon prototype, not a certified ATC system.** The risk-scoring tests pin down the formula and thresholds the
+> code documents. They do not show that the model is safe.
+
+**Covered:** `services/risk_scoring.py` (the weighted score against a hand-computed case, tier, urgency and action-time
+thresholds, component monotonicity, caps, factor breakdown, workload metrics) and `services/task_manager.py`
+(deduplication by fingerprint, resolve/expire/cleanup lifecycle, priority ordering, statistics, JSON persistence and a
+corrupt store).
+
+**Known bug, pinned as strict `xfail`:** task ids are `task_<timestamp>`, so two different tasks created in the same clock
+tick share an id and the second replaces the first.
+
+**Not covered:**
+- `models/transmission.py` can't be imported: `models.py` shadows the `models/` directory, which has no `__init__.py`, so
+  `from models.risk_score import ...` fails. Fixing it needs a package rename.
+- `models/risk_score.py` and `task_models.py` are pydantic data models with no logic.
+- `services/flight_tracker.py` and other services need Redis, live ADS-B or LLM APIs.
+- There are no task state-transition guards to test (any task can be resolved).
