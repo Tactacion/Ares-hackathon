@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 540" width="920" height="540" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="How one agent cycle works: every 15 seconds five rule-based agents run in a fixed order and produce actions. The flight strip bay polls the action list. IMMEDIATE and URGENT actions are sent to the text-to-speech API and queued, a one-second loop takes one transmission at a time and waits for its length, and the comms console polls the audio history.">
+  <title>One agent cycle and the voice queue</title>
+  <desc>Left: the five agents inside autonomous_cycle, numbered in the order they run. Middle: the action list, the transmission queue, the queue processor and the audio history. Right: the two frontend panels that poll them and the text-to-speech API.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#52514e"/>
+    </marker>
+  </defs>
+
+  <!-- background card: solid, so the figure also reads on a dark page -->
+  <rect x="0.5" y="0.5" width="919" height="539" rx="10" fill="#fcfcfb" stroke="#e1e0d9"/>
+
+  <!-- group panel: one call of autonomous_cycle() -->
+  <rect x="36" y="44" width="264" height="444" rx="10" fill="#f9f9f7" stroke="#e1e0d9"/>
+  <text x="52" y="66" font-size="12" fill="#898781">autonomous_cycle(), every 15 s</text>
+
+  <!-- the five agents, in the order they run -->
+  <rect x="56" y="84" width="224" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="168" y="112" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">1 Separation manager</text>
+  <text x="168" y="131" text-anchor="middle" font-size="12" fill="#52514e">pairs under 6 nm and 2000 ft</text>
+
+  <rect x="56" y="164" width="224" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="168" y="192" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">2 Traffic sequencer</text>
+  <text x="168" y="211" text-anchor="middle" font-size="12" fill="#52514e">only above 10 aircraft</text>
+
+  <rect x="56" y="244" width="224" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="168" y="272" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">3 Handoff coordinator</text>
+  <text x="168" y="291" text-anchor="middle" font-size="12" fill="#52514e">aircraft above 30,000 ft</text>
+
+  <rect x="56" y="324" width="224" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="168" y="352" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">4 Safety monitor</text>
+  <text x="168" y="371" text-anchor="middle" font-size="12" fill="#52514e">ground speed, vertical rate</text>
+
+  <rect x="56" y="404" width="224" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="168" y="432" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">5 Workload balancer</text>
+  <text x="168" y="451" text-anchor="middle" font-size="12" fill="#52514e">CRITICAL and over 30 aircraft</text>
+
+  <!-- middle column: what the cycle leaves behind and the voice path -->
+  <rect x="372" y="84" width="184" height="64" rx="8" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="464" y="112" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">AI actions</text>
+  <text x="464" y="131" text-anchor="middle" font-size="12" fill="#52514e">list in memory, kept 1 h</text>
+
+  <rect x="372" y="190" width="184" height="64" rx="8" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="464" y="218" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Transmission queue</text>
+  <text x="464" y="237" text-anchor="middle" font-size="12" fill="#52514e">priority, then age</text>
+
+  <rect x="372" y="296" width="184" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="464" y="324" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Queue processor</text>
+  <text x="464" y="343" text-anchor="middle" font-size="12" fill="#52514e">waits out each clip</text>
+
+  <rect x="372" y="402" width="184" height="64" rx="8" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="464" y="430" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Audio history</text>
+  <text x="464" y="449" text-anchor="middle" font-size="12" fill="#52514e">last 10 transmissions</text>
+
+  <!-- right column: frontend panels and the speech API -->
+  <rect x="700" y="84" width="184" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="792" y="112" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Flight strip bay</text>
+  <text x="792" y="131" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">FlightStripBay.tsx</text>
+
+  <rect x="700" y="190" width="184" height="64" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="792" y="218" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Text-to-speech API</text>
+  <text x="792" y="237" text-anchor="middle" font-size="12" fill="#52514e">api.fish.audio</text>
+
+  <rect x="700" y="402" width="184" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="792" y="430" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Comms console</text>
+  <text x="792" y="449" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">CommsConsole.tsx</text>
+
+  <!-- arrows -->
+  <line x1="300" y1="116" x2="372" y2="116" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="336" y="106" text-anchor="middle" font-size="12" fill="#52514e">actions</text>
+
+  <line x1="556" y1="116" x2="700" y2="116" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="628" y="106" text-anchor="middle" font-size="12" fill="#52514e">polled every 2 s</text>
+
+  <line x1="464" y1="148" x2="464" y2="190" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="474" y="174" font-size="12" fill="#52514e">IMMEDIATE, URGENT</text>
+
+  <line x1="556" y1="211" x2="700" y2="211" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="628" y="201" text-anchor="middle" font-size="12" fill="#52514e">text</text>
+  <line x1="700" y1="233" x2="556" y2="233" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="628" y="250" text-anchor="middle" font-size="12" fill="#52514e">MP3</text>
+
+  <line x1="464" y1="254" x2="464" y2="296" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="474" y="280" font-size="12" fill="#52514e">next, every 1 s</text>
+
+  <line x1="464" y1="360" x2="464" y2="402" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="474" y="386" font-size="12" fill="#52514e">after the wait</text>
+
+  <line x1="556" y1="434" x2="700" y2="434" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="628" y="424" text-anchor="middle" font-size="12" fill="#52514e">polled every 2 s</text>
+
+  <!-- legend: the three box kinds repeat -->
+  <rect x="36" y="504" width="14" height="14" rx="3" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="58" y="516" font-size="12" fill="#52514e">code in this repo</text>
+  <rect x="180" y="504" width="14" height="14" rx="3" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="202" y="516" font-size="12" fill="#52514e">state in memory</text>
+  <rect x="318" y="504" width="14" height="14" rx="3" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="340" y="516" font-size="12" fill="#52514e">external service</text>
+</svg>
